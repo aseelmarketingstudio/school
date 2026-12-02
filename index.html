@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>استبيان وزن الحقيبة المدرسية - مدرسة راهبات مار يوسف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --maroon:#9E2B35; --maroon-d:#7d1f28; --maroon-l:#f6e6e8; --bg:#faf4f4; --panel:#ffffff;
+  --line:#ead5d7; --text:#3a1a1d; --mute:#7c5a5e; --danger:#c0392b; --radius:16px; color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:"Cairo",system-ui,sans-serif;line-height:1.7;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 120px}
+.hero{background:var(--maroon);color:#fff;border-radius:0 0 28px 28px;padding:26px 20px 30px;text-align:center;margin:0 -16px 22px}
+.hero img{width:92px;height:92px;border-radius:50%;background:#fff;padding:3px;border:3px solid #fff;display:block;margin:0 auto 10px;object-fit:cover}
+.hero .school{font-size:14px;opacity:.9;font-weight:600;margin:0}
+.hero h1{font-size:24px;font-weight:800;margin:4px 0 6px}
+.hero p.lead{font-size:14px;margin:0 auto;max-width:520px;opacity:.95}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;margin-bottom:14px;box-shadow:0 1px 0 rgba(158,43,53,.04)}
+.card.err{border-color:var(--danger);box-shadow:0 0 0 3px rgba(192,57,43,.12)}
+.q{display:flex;gap:10px;align-items:flex-start;margin:0 0 4px}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--maroon-l);color:var(--maroon);display:grid;place-items:center;font-weight:800;font-size:14px;margin-top:2px}
+.q h2{font-size:17px;margin:0;font-weight:700}
+.q h2 .req{color:var(--danger);margin-inline-start:4px}
+.hint{color:var(--mute);font-size:13px;margin:0 38px 12px 0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.opts.col{flex-direction:column}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;cursor:pointer;font-weight:600;font-size:15px;transition:.12s;min-height:44px}
+.opt span::before{content:"";flex:none;width:18px;height:18px;border:2px solid #cdb0b3;border-radius:50%;background:#fff;transition:.12s}
+.opts.multi .opt span::before{border-radius:5px}
+.opt input:checked + span{border-color:var(--maroon);background:var(--maroon-l);color:var(--maroon-d)}
+.opt input:checked + span::before{border-color:var(--maroon);background:var(--maroon) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.opt input:focus-visible + span{outline:3px solid rgba(158,43,53,.35);outline-offset:2px}
+.grades .opt span{padding:9px 12px;font-size:14px}
+textarea,input[type=text]{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--text);margin-top:10px;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--maroon);box-shadow:0 0 0 3px rgba(158,43,53,.15)}
+.errmsg{display:none;color:var(--danger);font-size:13px;font-weight:600;margin-top:8px}
+.card.err .errmsg{display:block}
+.bar{position:fixed;inset-inline:0;bottom:0;background:rgba(250,244,244,.94);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:12px 16px}
+.bar .in{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar small{color:var(--mute);font-size:12.5px}
+button#send{font:inherit;font-weight:800;font-size:16px;background:var(--maroon);color:#fff;border:0;border-radius:12px;padding:12px 28px;cursor:pointer}
+button#send:hover{background:var(--maroon-d)}
+button#send:disabled{opacity:.6;cursor:default}
+#msg{color:var(--danger);font-weight:600;font-size:14px;text-align:center;margin:6px 0 0;min-height:20px}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+#done{display:none;text-align:center;padding:40px 18px}
+#done .ok{width:72px;height:72px;border-radius:50%;background:var(--maroon);display:grid;place-items:center;margin:0 auto 14px}
+#done h2{font-size:22px;margin:0 0 6px;color:var(--maroon-d)}
+#done p{margin:0;color:var(--mute)}
+@media(max-width:520px){.hero h1{font-size:21px}.bar small{display:none}.bar .in{justify-content:center}button#send{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <img src="data:image/jpeg;base64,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" alt="شعار مدرسة راهبات مار يوسف">
+    <p class="school">مدرسة راهبات مار يوسف - رام الله</p>
+    <h1>استبيان وزن الحقيبة المدرسية</h1>
+    <p class="lead">عزيزي ولي الأمر، نرجو منكم تعبئة هذا الاستبيان القصير (أقل من دقيقة) لمساعدتنا في إيجاد حل لمشكلة ثقل الحقائب المدرسية.</p>
+  </header>
+
+  <form id="f" novalidate>
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+
+    <section class="card" data-q="grade" data-req="1">
+      <div class="q"><span class="num">1</span><h2>في أي صف بنتك؟<span class="req">*</span></h2></div>
+      <p class="hint">يمكنك اختيار أكثر من صف إذا كان لديك أكثر من بنت.</p>
+      <div class="opts multi grades" id="grade"></div>
+      <div class="errmsg">الرجاء اختيار صف واحد على الأقل.</div>
+    </section>
+
+    <section class="card" data-q="problem" data-req="1">
+      <div class="q"><span class="num">2</span><h2>هل عندك مشكلة بوزن حقيبة بنتك وتأثيره عليها؟<span class="req">*</span></h2></div>
+      <div class="opts col" id="problem"></div>
+      <div class="errmsg">الرجاء اختيار إجابة.</div>
+    </section>
+
+    <section class="card" data-q="weight" data-req="1">
+      <div class="q"><span class="num">3</span><h2>كم تقريباً وزن حقيبة بنتك بالكيلو؟<span class="req">*</span></h2></div>
+      <div class="opts" id="weight"></div>
+      <div class="errmsg">الرجاء اختيار إجابة.</div>
+    </section>
+
+    <section class="card" data-q="pain">
+      <div class="q"><span class="num">4</span><h2>هل تشتكي بنتك من ألم؟</h2></div>
+      <p class="hint">يمكن اختيار أكثر من خيار.</p>
+      <div class="opts multi" id="pain"></div>
+    </section>
+
+    <section class="card" data-q="carry">
+      <div class="q"><span class="num">5</span><h2>هل تحمل بنتك كتب كل الجدول كل يوم؟</h2></div>
+      <div class="opts" id="carry"></div>
+    </section>
+
+    <section class="card" data-q="sugg">
+      <div class="q"><span class="num">6</span><h2>شو اقتراحاتك لحل المشكلة؟</h2></div>
+      <p class="hint">يمكن اختيار أكثر من خيار.</p>
+      <div class="opts multi col" id="sugg"></div>
+      <input type="text" id="other" maxlength="300" placeholder="غير ذلك: اكتبي اقتراحك هنا (اختياري)">
+    </section>
+
+    <p id="msg" role="alert"></p>
+  </form>
+
+  <section id="done" class="card">
+    <div class="ok"><svg width="38" height="38" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2>شكراً لمشاركتكم</h2>
+    <p>تم استلام إجابتكم، وسنعمل على دراسة الاقتراحات مع إدارة المدرسة.</p>
+  </section>
+</div>
+
+<div class="bar" id="bar"><div class="in"><small>الحقول التي عليها * مطلوبة</small><button id="send" type="button">إرسال</button></div></div>
+
+<script>
+const KEY="1f051f04-9063-4f44-b20e-9e2497db002f";
+const $=s=>document.querySelector(s);
+const DATA={
+  grade:{type:'checkbox',items:['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر']},
+  problem:{type:'radio',items:['نعم، والمشكلة كبيرة','نعم، لكن بسيطة','لا']},
+  weight:{type:'radio',items:['أقل من 3 كيلو','من 3 إلى 5 كيلو','من 5 إلى 7 كيلو','أكثر من 7 كيلو','لا أعرف']},
+  pain:{type:'checkbox',items:['ظهر','كتفان','رقبة','لا يوجد ألم'],exclusive:'لا يوجد ألم'},
+  carry:{type:'radio',items:['نعم، دائماً','أحياناً','لا']},
+  sugg:{type:'checkbox',items:['خزائن لكل طالبة في المدرسة','ترك بعض الكتب في المدرسة','تنظيم الجدول لتخفيف عدد الكتب يومياً','نسخ رقمية من الكتب','حقائب بعجلات']}
+};
+for(const [k,d] of Object.entries(DATA)){
+  const box=$('#'+k);
+  box.innerHTML=d.items.map(function(t){return '<label class="opt"><input type="'+d.type+'" name="'+k+'" value="'+t+'"><span>'+t+'</span></label>'}).join('');
+}
+// "no pain" is exclusive with the other pain options
+$('#pain').addEventListener('change',e=>{
+  const ex=DATA.pain.exclusive, all=[...document.querySelectorAll('input[name=pain]')];
+  if(e.target.checked){
+    if(e.target.value===ex) all.forEach(x=>{if(x!==e.target)x.checked=false});
+    else all.forEach(x=>{if(x.value===ex)x.checked=false});
+  }
+});
+const vals=n=>[...document.querySelectorAll('input[name='+n+']:checked')].map(x=>x.value);
+document.addEventListener('change',e=>{const c=e.target.closest('.card');if(c)c.classList.remove('err')});
+function validate(){
+  let first=null;
+  document.querySelectorAll('.card[data-req]').forEach(c=>{
+    const ok=vals(c.dataset.q).length>0; c.classList.toggle('err',!ok);
+    if(!ok&&!first)first=c;
+  });
+  if(first)first.scrollIntoView({behavior:'smooth',block:'center'});
+  return !first;
+}
+$('#send').onclick=async()=>{
+  const m=$('#msg'); m.textContent='';
+  if($('input[name=botcheck]').checked)return;
+  if(!validate()){m.textContent='الرجاء تعبئة الأسئلة المطلوبة.';return}
+  const btn=$('#send'); btn.disabled=true; const old=btn.textContent; btn.textContent='جاري الإرسال...';
+  const other=$('#other').value.trim();
+  const sugg=vals('sugg').concat(other?['غير ذلك: '+other]:[]);
+  const A={
+    'الصف':vals('grade').join('، '),
+    'هل توجد مشكلة':vals('problem').join(''),
+    'وزن الحقيبة':vals('weight').join(''),
+    'الألم':vals('pain').join('، ')||'—',
+    'تحمل كتب كل الجدول':vals('carry').join('')||'—',
+    'الاقتراحات':sugg.join(' | ')||'—'
+  };
+  const message=Object.entries(A).map(([k,v])=>k+': '+v).join('\n');
+  const payload=Object.assign({access_key:KEY,subject:'استبيان الحقائب - '+new Date().toISOString().slice(0,16).replace('T',' '),from_name:'استبيان الحقائب المدرسية',message},A);
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)});
+    const j=await r.json(); if(!j.success)throw new Error(j.message||'fail');
+    $('#f').style.display='none'; $('#bar').style.display='none'; $('#done').style.display='block'; window.scrollTo({top:0,behavior:'smooth'});
+  }catch(e){
+    btn.disabled=false; btn.textContent=old;
+    m.textContent='ما قدرنا نرسل الإجابة، تأكدي من الإنترنت وجرّبي مرة ثانية.';
+  }
+};
+</script>
+</body>
+</html>
